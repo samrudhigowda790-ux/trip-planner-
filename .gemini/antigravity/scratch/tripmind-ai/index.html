@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripMind AI — Premium Group Travel Synthesizer</title>
+    <meta name="description" content="Cyber-Luxury group travel planning for families and diverse groups. Concern-aware itineraries, stays, and budget meters.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Cyber-Luxury Navy & Neon Gold Theme */
+        :root {
+            --bg-dark: #03050c;
+            --bg-card: rgba(10, 15, 30, 0.7);
+            --bg-card-light: rgba(22, 32, 61, 0.85);
+            --gold: #d4af37;
+            --gold-light: #fbe69e;
+            --gold-dark: #aa7c11;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --gold-shimmer: linear-gradient(135deg, #aa7c11 0%, #d4af37 50%, #fbe69e 100%);
+            
+            /* Gen-Z Badges Color Codes */
+            --badge-veg: #10b981;      /* Green */
+            --badge-access: #3b82f6;   /* Blue */
+            --badge-allergy: #ef4444;  /* Red */
+            --badge-general: #f59e0b;  /* Yellow */
+            
+            --text-primary: #ffffff;
+            --text-secondary: #a3b3cc;
+            --text-muted: #62728f;
+            --border-gold: rgba(212, 175, 55, 0.2);
+            --border-gold-hover: rgba(212, 175, 55, 0.6);
+            --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.05);
+            --shadow-glow: 0 0 30px rgba(212, 175, 55, 0.25);
+            --font-outfit: 'Outfit', sans-serif;
+            --font-playfair: 'Playfair Display', serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Base & Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-outfit);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #03050c 0%, #060b18 100%);
+            background-attachment: fixed;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-playfair);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        p, input, select, button, textarea, label {
+            font-family: var(--font-outfit);
+        }
+
+        .gradient-text {
+            background: var(--gold-shimmer);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        /* Layout & Containers */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            box-shadow: var(--shadow-gold);
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: var(--border-gold-hover);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Header */
+        header {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 20px 0;
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(3, 5, 12, 0.85);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0f1e 0%, rgba(212, 175, 55, 0.25) 100%);
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            transform: rotate(-5deg);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .logo-icon::before {
+            content: '✦';
+            color: var(--gold-light);
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-badge {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            border: 1px solid var(--border-gold);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Config Trigger Button */
+        .btn-config {
+            background: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--gold);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
+            transition: var(--transition);
+        }
+
+        .btn-config:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Stepper UI */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 550px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .stepper::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.1);
+            z-index: 1;
+        }
+
+        .stepper-progress {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 2px;
+            background: var(--gold-shimmer);
+            z-index: 1;
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--bg-dark);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 15px;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .step.active .step-circle {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(21, 31, 56, 0.8);
+            box-shadow: var(--shadow-glow);
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .step.completed .step-circle {
+            background: var(--gold-shimmer);
+            border-color: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        .step-label {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .step.active .step-label {
+            color: var(--gold-light);
+        }
+
+        /* Step Section Control */
+        .step-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s var(--transition), transform 0.5s var(--transition);
+        }
+
+        .step-section.active-section {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            background: rgba(22, 32, 61, 0.45);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+            background: rgba(22, 32, 61, 0.85);
+        }
+
+        /* Concierge Special Concerns box */
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Gold Button Shimmer */
+        .btn-gold {
+            background: var(--gold-shimmer);
+            background-size: 200% auto;
+            color: var(--bg-dark);
+            border: none;
+            padding: 16px 32px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: var(--shadow-glow);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.45);
+        }
+
+        .btn-gold:active {
+            transform: translateY(1px);
+        }
+
+        /* Secondary Outline Button */
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-gold);
+            color: var(--text-primary);
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+        }
+
+        /* Member Demographics section */
+        .member-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 36px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 8px;
+        }
+
+        .presets-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .btn-preset {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px dashed var(--border-gold);
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-preset:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .members-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 20px;
+            border: 1px dashed rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .member-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 16px;
+            align-items: center;
+            background: rgba(22, 32, 61, 0.45);
+            padding: 10px 16px;
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .btn-remove-member {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 20px;
+            transition: var(--transition);
+            padding: 4px 8px;
+        }
+
+        .btn-remove-member:hover {
+            color: var(--badge-allergy);
+            transform: scale(1.1);
+        }
+
+        /* Vibe Card grids */
+        .vibe-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .vibe-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .vibe-card {
+            background: rgba(22, 32, 61, 0.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .vibe-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .vibe-card.selected {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(22, 32, 61, 0.95) 100%);
+            box-shadow: var(--shadow-glow);
+            transform: scale(1.02);
+        }
+
+        .vibe-icon {
+            font-size: 32px;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .vibe-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Step 2: Animated Loader with Fun Travel Tips */
+        .loader-card {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .astrolabe-wrapper {
+            margin: 40px auto;
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        .spinner-outer {
+            border: 2px solid transparent;
+            border-top-color: var(--gold);
+            border-bottom-color: var(--gold);
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            animation: spinAstrolabe 6s linear infinite;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .spinner-inner {
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-left-color: var(--gold-light);
+            border-radius: 50%;
+            width: 80%;
+            height: 80%;
+            animation: spinAstrolabe 3s linear infinite reverse;
+            position: absolute;
+            top: 10%;
+            left: 10%;
+        }
+
+        .spinner-core {
+            width: 34%;
+            height: 34%;
+            background: var(--gold-shimmer);
+            border-radius: 50%;
+            position: absolute;
+            top: 33%;
+            left: 33%;
+            box-shadow: var(--shadow-glow);
+            animation: pulseAstrolabe 2s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--bg-dark);
+        }
+
+        @keyframes spinAstrolabe {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulseAstrolabe {
+            0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); transform: scale(1); }
+            50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.7); transform: scale(1.08); }
+        }
+
+        /* Fun Travel Tip Box under loader */
+        .travel-tip-box {
+            max-width: 500px;
+            margin: 30px auto 0 auto;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .travel-tip-icon {
+            font-size: 28px;
+        }
+
+        .travel-tip-text h5 {
+            font-size: 12px;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 2px;
+        }
+
+        .travel-tip-text p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* STEP 3: TRAVEL MINDBOARD OUTPUT VIEW */
+        .mindboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .mindboard-title-area h2 {
+            font-size: 36px;
+            margin-bottom: 4px;
+        }
+
+        .mindboard-title-area p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .mindboard-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Dynamic parsed concern alerts header in Mindboard */
+        .detected-concerns-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Collapsible Section Cards */
+        .section-card {
+            margin-bottom: 24px;
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .section-card:hover {
+            border-color: var(--border-gold-hover);
+        }
+
+        .section-header {
+            padding: 24px 30px;
+            background: rgba(22, 32, 61, 0.25);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: var(--transition);
+        }
+
+        .section-header:hover {
+            background: rgba(22, 32, 61, 0.55);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .section-icon {
+            font-size: 24px;
+        }
+
+        .section-toggle-arrow {
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-card.collapsed .section-toggle-arrow {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            padding: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.08);
+            transition: max-height 0.4s ease-out, opacity 0.3s ease;
+            max-height: 4000px;
+            opacity: 1;
+        }
+
+        .section-card.collapsed .section-content {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-top-color: transparent;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* 1. END-TO-END TRANSPORT MAP VISUALIZATION */
+        .transport-visual-map {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .transport-visual-map::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: dashed rgba(212, 175, 55, 0.15);
+            z-index: 1;
+        }
+
+        @media (max-width: 900px) {
+            .transport-visual-map::before {
+                display: none;
+            }
+            .transport-visual-map {
+                flex-direction: column;
+            }
+        }
+
+        .transport-node {
+            flex: 1;
+            background: rgba(22, 32, 61, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .node-pin {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--gold);
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--gold-light);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .node-title {
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+        }
+
+        .node-detail {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .node-cost {
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-top: 6px;
+            background: rgba(212, 175, 55, 0.08);
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Compare transport option row */
+        .transport-compare-box {
+            background: rgba(22, 32, 61, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .compare-header {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 14px;
+            position: relative;
+        }
+
+        .compare-card.recommended {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .recommend-tag {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: var(--gold-shimmer);
+            color: var(--bg-dark);
+            font-size: 9px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        /* 2. WEATHER BRIEFING */
+        .weather-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .weather-gauge {
+            background: rgba(22, 32, 61, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .weather-icon-big {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .weather-degree {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--gold-light);
+            text-shadow: var(--shadow-glow);
+        }
+
+        .weather-desc-text {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        .packing-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .pack-cat {
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .pack-cat-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold-light);
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pack-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pack-pill {
+            background: rgba(22, 32, 61, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        /* 3. curatED STAYS */
+        .stays-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .stays-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hotel-card {
+            background: rgba(22, 32, 61, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .hotel-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .hotel-tier {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+        }
+
+        .hotel-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .hotel-address {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .hotel-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .hotel-suitability {
+            font-size: 13px;
+            color: var(--text-secondary);
+            flex-grow: 1;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+
+        /* 4. DAY-BY-DAY TABS ITINERARY */
+        .itinerary-tabs-header {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+
+        .itinerary-tab-btn {
+            background: rgba(22, 32, 61, 0.4);
+            border: 1px solid var(--border-gold);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13.5px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .itinerary-tab-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .itinerary-tab-btn.active-tab {
+            background: var(--gold-shimmer);
+            border-color: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .day-panel {
+            display: none;
+            animation: tabFadeIn 0.4s ease-out;
+        }
+
+        .day-panel.active-panel {
+            display: block;
+        }
+
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-theme-title {
+            font-size: 20px;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            font-style: italic;
+            border-left: 3px solid var(--gold);
+            padding-left: 12px;
+        }
+
+        .slots-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .slot-block {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .slot-block {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+
+        .slot-meta {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+        }
+
+        .slot-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .slot-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .slot-cost {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.08);
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .slot-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .slot-tips {
+            background: rgba(212, 175, 55, 0.03);
+            border-left: 2px solid var(--gold);
+            padding: 8px 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Color Coded Concern Badges */
+        .badges-list {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .concern-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-color-green {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--badge-veg);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-color-blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--badge-access);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-color-red {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--badge-allergy);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .badge-color-yellow {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--badge-general);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* 5. LOCAL FOOD GUIDE */
+        .food-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .food-dishes-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .food-item-card {
+            background: rgba(22, 32, 61, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .food-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .food-dish-name {
+            color: var(--gold-light);
+            font-weight: 700;
+            font-size: 15.5px;
+        }
+
+        .food-hygiene {
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--badge-veg);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .dining-concierge-card {
+            background: rgba(22, 32, 61, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dining-tip-block h5 {
+            font-size: 13.5px;
+            color: var(--gold);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+
+        .dining-tip-block p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* 6. BUDGET BREAKDOWN */
+        .budget-grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        @media (max-width: 800px) {
+            .budget-grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Dynamic Budget Health Meter */
+        .budget-health-card {
+            background: rgba(22, 32, 61, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .health-status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .status-within {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--badge-veg);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+        }
+
+        .status-near {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--badge-general);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+        }
+
+        .status-over {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--badge-allergy);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+        }
+
+        .health-bar-bg {
+            height: 12px;
+            background: var(--bg-dark);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .health-bar-fill {
+            height: 100%;
+            background: var(--gold-shimmer);
+            width: 0%;
+            border-radius: 20px;
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .health-commentary {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 14px;
+            line-height: 1.4;
+        }
+
+        .budget-breakdown-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .budget-breakdown-table th,
+        .budget-breakdown-table td {
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .budget-breakdown-table th {
+            color: var(--text-secondary);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.15);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .budget-breakdown-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .budget-breakdown-table tr:hover td {
+            background: rgba(22, 32, 61, 0.25);
+        }
+
+        /* Config drawer styles */
+        .config-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 5, 12, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .config-modal {
+            background: #0a0f1e;
+            border: 2px solid var(--gold);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            padding: 36px;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            animation: modalScale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalScale {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--gold);
+        }
+
+        /* Custom Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0a0f1e;
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px 24px;
+            color: #ffffff;
+            box-shadow: var(--shadow-glow);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            animation: toastSlide 0.3s ease-out;
+        }
+
+        @keyframes toastSlide {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .toast-icon {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        /* Footer Copyright */
+        footer {
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 80px;
+        }
+
+        /* Dynamic classes for hiding elements */
+        .hidden-element {
+            display: none !important;
+        }
+
+        /* PDF print overrides */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111111 !important;
+            }
+
+            header, 
+            .stepper, 
+            .btn-gold, 
+            .btn-outline,
+            .btn-config, 
+            .config-overlay, 
+            .mindboard-actions,
+            .itinerary-tabs-header,
+            footer {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .glass-card, 
+            .section-card,
+            .transport-node,
+            .compare-card,
+            .weather-gauge,
+            .pack-cat,
+            .hotel-card,
+            .slot-card,
+            .food-item-card,
+            .dining-concierge-card,
+            .budget-health-card {
+                background: transparent !important;
+                border: 1px solid #bbbbbb !important;
+                box-shadow: none !important;
+                color: #111111 !important;
+                backdrop-filter: none !important;
+                margin-bottom: 20px !important;
+                page-break-inside: avoid;
+            }
+
+            .section-content {
+                max-height: none !important;
+                opacity: 1 !important;
+                padding: 20px !important;
+                display: block !important;
+            }
+
+            .section-card.collapsed .section-content {
+                max-height: none !important;
+                opacity: 1 !important;
+                display: block !important;
+            }
+
+            .section-toggle-arrow {
+                display: none !important;
+            }
+
+            h1, h2, h3, h4, .section-title, .gradient-text {
+                color: #111111 !important;
+                -webkit-text-fill-color: #111111 !important;
+                background: none !important;
+            }
+
+            .day-panel {
+                display: block !important;
+                margin-bottom: 30px !important;
+                page-break-after: always;
+            }
+
+            .concern-badge {
+                border: 1px solid #111111 !important;
+                color: #111111 !important;
+                background: transparent !important;
+            }
+
+            .compare-card.recommended {
+                border: 2px solid #111111 !important;
+            }
+        }
+
+        /* Wholesome Dossier Custom Timeline */
+        .wholesome-timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+        .wholesome-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 10px;
+            width: 2px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+        .wholesome-node {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .wholesome-node:last-child {
+            margin-bottom: 0;
+        }
+        .wholesome-node-dot {
+            position: absolute;
+            left: -26px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--gold);
+            box-shadow: var(--shadow-glow);
+            z-index: 2;
+        }
+        .wholesome-node-dot.active-dot {
+            background: var(--gold);
+        }
+        .wholesome-node-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .wholesome-node-time {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .wholesome-node-label {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .wholesome-node-body {
+            background: rgba(22, 32, 61, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .wholesome-node-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .wholesome-node-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="gradient-text">TripMind AI</span>
+                    <span class="logo-badge">Premium</span>
+                </div>
+            </div>
+            <button class="btn-config" onclick="toggleConfigModal(true)">
+                ⚙️ API Setup
+            </button>
+        </div>
+    </header>
+
+    <!-- App Container -->
+    <main class="container">
+        
+        <!-- Stepper Progress UI -->
+        <div class="stepper">
+            <div class="stepper-progress" id="stepperProgress"></div>
+            <div class="step active" id="stepIndicator1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Squad Profile</div>
+            </div>
+            <div class="step" id="stepIndicator2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Brainstorming</div>
+            </div>
+            <div class="step" id="stepIndicator3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Squad Plan</div>
+            </div>
+        </div>
+
+        <!-- ==================== STEP 1: GROUP PROFILE FORM ==================== -->
+        <section id="stepSection1" class="step-section active-section">
+            <div class="glass-card">
+                <h2 style="font-size: 30px; margin-bottom: 8px; color: var(--gold-light);">Design Your Next Vibe Checked Trip</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 36px; font-size: 15px;">Input your coordinates, traveler demographic, budget, and any squad concerns. TripMind's AI models will optimize every detail for a seamless travel experience.</p>
+                
+                <form id="groupProfileForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-grid">
+                        
+                        <!-- Origin Field -->
+                        <div class="form-group">
+                            <label for="origin">Where are you starting from?</label>
+                            <input type="text" id="origin" placeholder="e.g. Mumbai, India or New York, USA" required>
+                        </div>
+
+                        <!-- Destination Field -->
+                        <div class="form-group">
+                            <label for="destination">Where are you going?</label>
+                            <input type="text" id="destination" placeholder="e.g. Tokyo, Japan or London, UK" required>
+                        </div>
+                        
+                        <!-- Travel Dates Field -->
+                        <div class="form-group">
+                            <label>Travel Dates</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <input type="date" id="startDate" required onchange="validateDates()">
+                                <input type="date" id="endDate" required onchange="validateDates()">
+                            </div>
+                        </div>
+
+                        <!-- Budget Field -->
+                        <div class="form-group">
+                            <label for="budget">Squad Allocation</label>
+                            <div style="display: grid; grid-template-columns: 1fr auto; gap: 8px;">
+                                <input type="number" id="budget" placeholder="e.g. 5000" min="100" required>
+                                <select id="budgetCurrency" style="width: 100px;">
+                                    <option value="USD" selected>USD ($)</option>
+                                    <option value="INR">INR (₹)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Special Concerns Free Text Box -->
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label for="specialConcerns">🚨 Special Concerns & Preferences (Concierge Notes)</label>
+                        <textarea id="specialConcerns" placeholder="Examples:
+- Some of us are vegetarian
+- One member uses a walking stick
+- Someone is lactose intolerant
+- We need halal food options
+- One person has a fear of heights
+- Someone needs frequent rest stops
+- We prefer non-smoking hotels
+- One member has a severe nut allergy"></textarea>
+                    </div>
+
+                    <!-- Vibe Preferences -->
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label>Trip Theme / Vibe Check</label>
+                        <input type="hidden" id="selectedVibe" value="Mix">
+                        <div class="vibe-grid">
+                            <div class="vibe-card" onclick="selectVibe('Adventure', this)">
+                                <span class="vibe-icon">🧗</span>
+                                <span class="vibe-title">Adventure</span>
+                            </div>
+                            <div class="vibe-card" onclick="selectVibe('Relaxation', this)">
+                                <span class="vibe-icon">🧘</span>
+                                <span class="vibe-title">Relaxation</span>
+                            </div>
+                            <div class="vibe-card" onclick="selectVibe('Culture', this)">
+                                <span class="vibe-icon">⛩️</span>
+                                <span class="vibe-title">Culture</span>
+                            </div>
+                            <div class="vibe-card selected" onclick="selectVibe('Mix', this)">
+                                <span class="vibe-icon">🪄</span>
+                                <span class="vibe-title">Mix</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group Members Section -->
+                    <div class="member-section-header">
+                        <h3 style="font-size: 20px; color: var(--gold-light);">Squad Cohort Demographics</h3>
+                        <span style="font-size: 13.5px; color: var(--text-secondary);"><span id="cohortCount">0</span> Registered Squad Members</span>
+                    </div>
+
+                    <!-- Preset Row for Hackathon Demo speed -->
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">🚀 Quick Demo Presets (Instantly build Ravi's mixed-age family!):</p>
+                    <div class="presets-row">
+                        <button type="button" class="btn-preset" onclick="addMemberPreset('Ravi (Organizer)', 35)">
+                            🧑 Ravi (Age 35)
+                        </button>
+                        <button type="button" class="btn-preset" onclick="addMemberPreset('Aarav (Toddler)', 3)">
+                            👶 Aarav (Age 3)
+                        </button>
+                        <button type="button" class="btn-preset" onclick="addMemberPreset('Meera (Teenager)', 15)">
+                            🎒 Meera (Age 15)
+                        </button>
+                        <button type="button" class="btn-preset" onclick="addMemberPreset('Dadaji (Elderly)', 72)">
+                            👵 Dadaji (Age 72)
+                        </button>
+                    </div>
+
+                    <div class="members-list" id="membersList">
+                        <!-- Dynamic member rows injected here -->
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-bottom: 36px;">
+                        <button type="button" class="btn-outline" onclick="addNewMemberRow()">
+                            ✚ Add Custom Traveler
+                        </button>
+                    </div>
+
+                    <!-- Generate Submission -->
+                    <div style="text-align: right; border-top: 1px solid rgba(212, 175, 55, 0.15); padding-top: 24px;">
+                        <button type="submit" class="btn-gold">
+                            🚀 Synthesize Trip Plan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 2: AI PROCESSING LOADER ==================== -->
+        <section id="stepSection2" class="step-section">
+            <div class="glass-card loader-card">
+                <div class="astrolabe-wrapper">
+                    <div class="spinner-outer"></div>
+                    <div class="spinner-inner"></div>
+                    <div class="spinner-core">✦</div>
+                </div>
+                <h2 style="font-size: 28px; margin-bottom: 8px;"><span class="gradient-text">TripMind Engine Synapsing</span></h2>
+                <p style="color: var(--text-secondary); font-size: 14.5px;" id="loaderSubtitle">Sourcing destination intel, checking local temperatures, and configuring accessibility filters...</p>
+                
+                <!-- Fun Travel Tip Box -->
+                <div class="travel-tip-box">
+                    <div class="travel-tip-icon" id="tipIcon">💡</div>
+                    <div class="travel-tip-text">
+                        <h5 id="tipHeader">Traveler Wisdom</h5>
+                        <p id="tipText">Travel is the only thing you buy that makes you richer. Pack light, leave worries home!</p>
+                    </div>
+                </div>
+
+                <div style="max-width: 450px; margin: 30px auto 0 auto; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 12px; padding: 16px;">
+                    <span style="font-family: var(--font-outfit); font-size: 14px; color: var(--gold-light); font-weight: 600;" id="loaderLog">Calibrating budget limits...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 3: OUTPUT TRAVEL MINDBOARD ==================== -->
+        <section id="stepSection3" class="step-section">
+            
+            <div class="mindboard-header">
+                <div class="mindboard-title-area">
+                    <h2 id="mindboardHeading">Expedition Dossier: <span class="gradient-text" id="mbDestination">Tokyo, Japan</span></h2>
+                    <p id="mbSubdetails">5 Days • 4 Travelers • Budget $5,000 USD</p>
+                </div>
+                <div class="mindboard-actions">
+                    <button class="btn-outline" onclick="exportPDF()">
+                        📥 Export PDF
+                    </button>
+                    <button class="btn-outline" onclick="returnToForm(true)">
+                        ✏️ Edit Details
+                    </button>
+                    <button class="btn-gold" style="padding: 10px 20px; font-size: 14px;" onclick="returnToForm(false)">
+                        🔄 New Plan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Parsed special concern alert bar in Output UI -->
+            <div id="detectedConcernsContainer" class="detected-concerns-row hidden-element">
+                <span style="font-size: 13.5px; font-weight: 700; color: #ffffff; align-self: center; margin-right: 6px;">🔔 Dynamic Filters Enabled:</span>
+                <!-- Injected parsed concern badges -->
+            </div>
+
+            <!-- COLLAPSIBLE CARD 1: FULL JOURNEY TRANSPORT (Door to Door) -->
+            <div class="section-card" id="cardTransport">
+                <div class="section-header" onclick="toggleCardCollapse('cardTransport')">
+                    <div class="section-title">
+                        <span class="section-icon">✈️</span> End-to-End Visual Transport Map
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="transport-visual-map" id="transportVisualMap">
+                        <!-- Custom visual nodes injected here -->
+                    </div>
+
+                    <div class="transport-compare-box">
+                        <div class="compare-header">Origin to Destination Method Comparisons</div>
+                        <div class="compare-grid" id="compareGridContainer">
+                            <!-- Cards for comparing Flight, Train, Bus -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE CARD 2: WEATHER BRIEF & PACKING LIST -->
+            <div class="section-card" id="cardWeather">
+                <div class="section-header" onclick="toggleCardCollapse('cardWeather')">
+                    <div class="section-title">
+                        <span class="section-icon">⛅</span> Expected Weather & Tailored Packing
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="weather-grid">
+                        <div class="weather-gauge">
+                            <div class="weather-icon-big" id="weatherIcon">☀️</div>
+                            <div class="weather-degree" id="weatherTemp">24°C</div>
+                            <p class="weather-desc-text" id="weatherDesc">Warm and pleasant temperatures with light seasonal breezes. Minimal rain forecast.</p>
+                            <!-- Custom concern-aware tip injected here -->
+                            <div id="weatherConcernTip" style="margin-top:16px; padding:10px; border-radius:8px; font-size:12.5px; font-style:italic;" class="badge-color-yellow hidden-element"></div>
+                        </div>
+                        <div class="packing-container" id="packingContainer">
+                            <!-- Packing categories created here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE CARD 3: Curated Stays -->
+            <div class="section-card" id="cardStays">
+                <div class="section-header" onclick="toggleCardCollapse('cardStays')">
+                    <div class="section-title">
+                        <span class="section-icon">🏨</span> Curated Stay Recommendations
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="stays-layout" id="staysContainer">
+                        <!-- 3 Stays options generated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE CARD 4: DAY-BY-DAY ITINERARY -->
+            <div class="section-card" id="cardItinerary">
+                <div class="section-header" onclick="toggleCardCollapse('cardItinerary')">
+                    <div class="section-title">
+                        <span class="section-icon">📅</span> Tailored Day-by-Day Expedition Schedule
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content">
+                    <!-- Day Tabs for Itinerary layout -->
+                    <div class="itinerary-tabs-header" id="itineraryTabsHeader">
+                        <!-- Dynamic Day 1, Day 2 tabs injected here -->
+                    </div>
+
+                    <div id="dayPanelsContainer">
+                        <!-- Dynamic Day panels loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE CARD 5: CULINARY INTEL & FOOD GUIDE -->
+            <div class="section-card" id="cardFood">
+                <div class="section-header" onclick="toggleCardCollapse('cardFood')">
+                    <div class="section-title">
+                        <span class="section-icon">🍣</span> Gastronomy Guide & Concern-Aware Dining
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="food-grid">
+                        <div class="food-dishes-column">
+                            <h4 style="font-size: 15px; color: var(--gold-light); margin-bottom: 8px;">Must-Try Specialties & Street Food</h4>
+                            <div id="foodListContainer" style="display: flex; flex-direction: column; gap: 12px;">
+                                <!-- Items injected here -->
+                            </div>
+                        </div>
+                        <div class="dining-concierge-card">
+                            <h4 style="font-size: 16px; color: #ffffff; border-bottom: 1px solid rgba(212, 175, 55, 0.15); padding-bottom: 8px;">Cohort Dining Concierge</h4>
+                            <div class="dining-tip-block">
+                                <h5>👶 Junior Dining Tip</h5>
+                                <p id="foodTipToddler">Request kid portions, child chairs, and sweet soy sauces. Safe bet: Mild Ramen or Tempura.</p>
+                            </div>
+                            <div class="dining-tip-block">
+                                <h5>👵 Senior Dining Tip</h5>
+                                <p id="foodTipSenior">Target soft foods (Udon noodles, warm silken Tofu) with zero-chili spice profiles. Focus on floor-seating alternatives.</p>
+                            </div>
+                            <!-- Concern specific dining warning -->
+                            <div class="dining-tip-block hidden-element" id="foodTipSpecialConcern">
+                                <h5 class="badge-color-red" style="padding:4px 8px; border-radius:6px; display:inline-block; font-size:11px;">⚠️ Alert Adaptations</h5>
+                                <p id="foodTipSpecialConcernText" style="margin-top:6px; font-size:12.5px; font-style:italic;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLLAPSIBLE CARD 6: ALLOCATION BREAKDOWN -->
+            <div class="section-card" id="cardBudget">
+                <div class="section-header" onclick="toggleCardCollapse('cardBudget')">
+                    <div class="section-title">
+                        <span class="section-icon">📊</span> Financial Resource Allocation Breakdown
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content">
+                    <div class="budget-grid-layout">
+                        <div class="budget-health-card">
+                            <span class="health-status-badge status-within" id="budgetStatusMeter">Within Budget</span>
+                            <div style="font-size: 32px; font-weight: 800; color: var(--gold-light);" id="budgetHealthPrice">$4,850</div>
+                            <div style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Estimated Total Cost</div>
+                            
+                            <div class="health-bar-bg">
+                                <div class="health-bar-fill" id="budgetHealthBar"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+                                <span>$0</span>
+                                <span id="budgetMaxLimit">Max: $5,000</span>
+                            </div>
+                            <p class="health-commentary" id="budgetCommentary">Our algorithms mapped out an optimized blueprint. Financially responsible squad! 💅</p>
+                        </div>
+                        <div>
+                            <table class="budget-breakdown-table">
+                                <thead>
+                                    <tr>
+                                        <th>Expense Category</th>
+                                        <th style="text-align: right;">Cost Allocation</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="budgetTableBody">
+                                    <!-- Injected budget items -->
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 16px; padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.15); border: 1px dashed rgba(212,175,55,0.15);" id="savingTipsBox">
+                                <h5 style="font-size:13px; color:var(--gold-light); margin-bottom:4px;">💡 Squad Saving Tips</h5>
+                                <p style="font-size:12px; color:var(--text-secondary);" id="savingTipsText">Book multi-ride rail passes; utilize early-bird hotel dining packages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREMIUM ADD-ON CARD: WHOLESOME SQUAD JOURNEY LIST -->
+            <div class="section-card collapsed" id="cardWholesome" style="border: 2px dashed rgba(212, 175, 55, 0.4); background: rgba(212, 175, 55, 0.02); margin-top: 30px;">
+                <div class="section-header" onclick="toggleCardCollapse('cardWholesome')" style="background: rgba(212, 175, 55, 0.05);">
+                    <div class="section-title">
+                        <span class="section-icon">✨</span> Premium Add-on: Wholesome Journey Dossier
+                    </div>
+                    <div class="section-toggle-arrow">▼</div>
+                </div>
+                <div class="section-content" style="text-align: center; padding: 40px 30px;">
+                    <div id="wholesomeCTA">
+                        <h3 style="font-size: 22px; color: var(--gold-light); margin-bottom: 10px;">🗺️ Curate Wholesome Door-to-Door Journey List</h3>
+                        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 24px auto; font-size: 14px;">
+                            Weave your airports, recommended hotels, local breakfast tables, and sight timings into a single, chronological master timeline. Completely concern-aware and vibe checked.
+                        </p>
+                        <button type="button" class="btn-gold" id="btnGenerateWholesome" onclick="synthesizeWholesomeJourney()">
+                            ⚡ Generate Wholesome Dossier
+                        </button>
+                    </div>
+
+                    <!-- Wholesome Loader (Hidden initially) -->
+                    <div id="wholesomeLoader" class="hidden-element" style="padding: 30px 0;">
+                        <div class="astrolabe-wrapper" style="width: 100px; height: 100px; margin-bottom: 20px;">
+                            <div class="spinner-outer"></div>
+                            <div class="spinner-inner"></div>
+                            <div class="spinner-core" style="font-size: 14px;">⚡</div>
+                        </div>
+                        <h4 style="font-size: 16px; color: var(--gold-light); margin-bottom: 6px;">Weaving Chronological Dossier...</h4>
+                        <p style="font-size: 13px; color: var(--text-muted);" id="wholesomeLoaderText">Mapping hotel boundaries, locating cozy breakfast spots, and verifying elevator locks...</p>
+                    </div>
+
+                    <!-- Wholesome Dossier Content Output (Hidden initially) -->
+                    <div id="wholesomeOutput" class="hidden-element" style="text-align: left;">
+                        <!-- Custom visual chronolog list loaded here -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- API Config Drawer Modal -->
+    <div class="config-overlay" id="configOverlay">
+        <div class="config-modal">
+            <button class="modal-close" onclick="toggleConfigModal(false)">✕</button>
+            <h3 style="font-size: 22px; color: var(--gold); margin-bottom: 16px; border-bottom: 1px solid var(--border-gold); padding-bottom: 8px;">Claude AI Setup</h3>
+            
+            <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px; line-height:1.5;">
+                Input your Claude API Key for live-sourcing web data. If left blank, TripMind uses a robust retro-cyber synthesizer fallback.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="form-group">
+                    <label for="apiKeyInput">Anthropic API Key</label>
+                    <input type="text" id="apiKeyInput" placeholder="sk-ant-api03-...">
+                </div>
+                <div class="form-group">
+                    <label for="proxyUrlInput">CORS Proxy URL (Optional)</label>
+                    <input type="text" id="proxyUrlInput" value="https://cors-anywhere.herokuapp.com/" placeholder="e.g. https://my-cors-proxy.com/">
+                </div>
+            </div>
+
+            <div style="text-align: right; margin-top: 24px;">
+                <button class="btn-gold" style="padding: 10px 20px; font-size: 14px;" onclick="saveConfigSettings()">
+                    Save Setup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toastBox">
+        <div class="toast-icon">✨</div>
+        <div class="toast-body" id="toastText">Config saved! Happy planning.</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 TripMind AI. Advanced Group Travel Synthesizer.</p>
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Designed for the premium traveler cohort. No cap. 💅</p>
+        </div>
+    </footer>
+
+    <!-- App Logic Script -->
+    <script>
+        // State Management
+        let appState = {
+            origin: "",
+            destination: "",
+            startDate: "",
+            endDate: "",
+            totalBudget: 5000,
+            currency: "USD",
+            vibe: "Mix",
+            specialConcerns: "",
+            members: [],
+            aiPlan: null,
+            config: {
+                apiKey: "",
+                proxyUrl: "https://cors-anywhere.herokuapp.com/"
+            }
+        };
+
+        // Fun Travel Tips array for the loading screen (keeps Gen-Z vibe!)
+        const loaderTips = [
+            { icon: "✈️", header: "Squad packing tip", text: "Roll your clothes, do not fold them. Saves maximum baggage real estate, no cap." },
+            { icon: "🌍", header: "Hydration check", text: "Keep a reusable bottle in your tote. Airport security lets empty ones pass. Safe money move! 💸" },
+            { icon: "⛩️", header: "Cultural etiquette", text: "In Japan, walking and eating is generally frowned upon. Snuggle at the food stall and enjoy!" },
+            { icon: "🧘", header: "Demographic pace", text: "Elderly and toddlers have peak energy at different times. Plan a solid mid-afternoon chill block." },
+            { icon: "🍔", header: "Vegetarian cheat code", text: "Learn the local word for 'no meat / no fish sauce'. It saves a lot of accidental non-veg moments." },
+            { icon: "♿", header: "Accessibility hack", text: "Most modern subways have elevators, but they might be tucked away. Map out priority elevator exits beforehand." },
+            { icon: "💅", header: "Vibe checked comfort", text: "Never break in brand new shoes during a walking tour. It's giving painful blisters energy." }
+        ];
+
+        // On Load Initializations
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedKey = localStorage.getItem('tripmind_apikey');
+            const savedProxy = localStorage.getItem('tripmind_proxy');
+            if (savedKey) {
+                appState.config.apiKey = savedKey;
+                document.getElementById('apiKeyInput').value = savedKey;
+            }
+            if (savedProxy) {
+                appState.config.proxyUrl = savedProxy;
+                document.getElementById('proxyUrlInput').value = savedProxy;
+            }
+
+            // Set standard travel dates
+            const today = new Date();
+            const start = new Date(today.getFullYear(), today.getMonth() + 1, 12);
+            const end = new Date(today.getFullYear(), today.getMonth() + 1, 16);
+            document.getElementById('startDate').value = start.toISOString().split('T')[0];
+            document.getElementById('endDate').value = end.toISOString().split('T')[0];
+
+            // Setup Default Ravi Cohort Presets
+            addMemberPreset('Ravi (Organizer)', 38);
+            addMemberPreset('Aarav (Toddler)', 3);
+            addMemberPreset('Dadaji (Elderly)', 72);
+        });
+
+        // Stepper Control
+        function setStepperStep(stepNumber) {
+            const step1 = document.getElementById('stepIndicator1');
+            const step2 = document.getElementById('stepIndicator2');
+            const step3 = document.getElementById('stepIndicator3');
+            const progress = document.getElementById('stepperProgress');
+
+            step1.classList.remove('active', 'completed');
+            step2.classList.remove('active', 'completed');
+            step3.classList.remove('active', 'completed');
+
+            if (stepNumber === 1) {
+                step1.classList.add('active');
+                progress.style.width = '0%';
+            } else if (stepNumber === 2) {
+                step1.classList.add('completed');
+                step2.classList.add('active');
+                progress.style.width = '50%';
+            } else if (stepNumber === 3) {
+                step1.classList.add('completed');
+                step2.classList.add('completed');
+                step3.classList.add('active');
+                progress.style.width = '100%';
+            }
+        }
+
+        // Screen Views
+        function showScreenSection(sectionId) {
+            document.querySelectorAll('.step-section').forEach(sec => sec.classList.remove('active-section'));
+            document.getElementById(sectionId).classList.add('active-section');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Vibe Picker
+        function selectVibe(vibeName, card) {
+            document.querySelectorAll('.vibe-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            document.getElementById('selectedVibe').value = vibeName;
+            appState.vibe = vibeName;
+        }
+
+        // Dates Validation
+        function validateDates() {
+            const start = document.getElementById('startDate').value;
+            const end = document.getElementById('endDate').value;
+            if (start && end && new Date(start) > new Date(end)) {
+                showToast("⚠️ End date must be after start date!", "📅");
+                document.getElementById('endDate').value = start;
+            }
+        }
+
+        // Toast Messages
+        function showToast(msg, icon = "✨") {
+            const toast = document.getElementById('toastBox');
+            toast.querySelector('.toast-icon').innerText = icon;
+            document.getElementById('toastText').innerText = msg;
+            toast.style.display = 'flex';
+            setTimeout(() => { toast.style.display = 'none'; }, 4000);
+        }
+
+        // Config Controls
+        function toggleConfigModal(show) {
+            document.getElementById('configOverlay').style.display = show ? 'flex' : 'none';
+        }
+
+        function saveConfigSettings() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            const proxy = document.getElementById('proxyUrlInput').value.trim();
+            appState.config.apiKey = key;
+            appState.config.proxyUrl = proxy;
+            localStorage.setItem('tripmind_apikey', key);
+            localStorage.setItem('tripmind_proxy', proxy);
+            toggleConfigModal(false);
+            showToast("Claude API credentials updated!");
+        }
+
+        // Member demographics management
+        function addMemberPreset(name, age) {
+            addNewMemberRow(name, age);
+        }
+
+        function addNewMemberRow(name = "", age = "") {
+            const list = document.getElementById('membersList');
+            const idx = list.children.length;
+
+            const row = document.createElement('div');
+            row.className = 'member-row';
+            row.id = `memberRow_${idx}`;
+            row.innerHTML = `
+                <input type="text" placeholder="Traveler Name" value="${name}" required class="member-name-input">
+                <input type="number" placeholder="Age" min="0" max="110" value="${age}" required class="member-age-input">
+                <button type="button" class="btn-remove-member" onclick="removeMemberRow(${idx})">✕</button>
+            `;
+            list.appendChild(row);
+            updateCohortCount();
+        }
+
+        function removeMemberRow(idx) {
+            const row = document.getElementById(`memberRow_${idx}`);
+            if (row) {
+                row.style.transform = 'translateX(30px)';
+                row.style.opacity = '0';
+                setTimeout(() => { row.remove(); updateCohortCount(); }, 200);
+            }
+        }
+
+        function updateCohortCount() {
+            document.getElementById('cohortCount').innerText = document.getElementById('membersList').children.length;
+        }
+
+        // Collapsible sections
+        function toggleCardCollapse(cardId) {
+            document.getElementById(cardId).classList.toggle('collapsed');
+        }
+
+        // STATEFUL EDIT STATE BACK TRIGGER
+        function returnToForm(keepDetails = true) {
+            setStepperStep(1);
+            showScreenSection('stepSection1');
+
+            if (!keepDetails) {
+                // Wipe forms
+                document.getElementById('origin').value = "";
+                document.getElementById('destination').value = "";
+                document.getElementById('budget').value = "";
+                document.getElementById('specialConcerns').value = "";
+                document.getElementById('membersList').innerHTML = "";
+                updateCohortCount();
+                addNewMemberRow(); // fresh blank row
+            }
+        }
+
+        // FORM SUBMIT
+        function handleFormSubmit(evt) {
+            evt.preventDefault();
+
+            appState.origin = document.getElementById('origin').value.trim();
+            appState.destination = document.getElementById('destination').value.trim();
+            appState.startDate = document.getElementById('startDate').value;
+            appState.endDate = document.getElementById('endDate').value;
+            appState.totalBudget = parseFloat(document.getElementById('budget').value);
+            appState.currency = document.getElementById('budgetCurrency').value;
+            appState.vibe = document.getElementById('selectedVibe').value;
+            appState.specialConcerns = document.getElementById('specialConcerns').value.trim();
+
+            appState.members = [];
+            const rows = document.getElementById('membersList').getElementsByClassName('member-row');
+            if (rows.length === 0) {
+                showToast("Please add at least one traveler!", "👤");
+                return;
+            }
+
+            for (let row of rows) {
+                const name = row.querySelector('.member-name-input').value.trim();
+                const age = parseInt(row.querySelector('.member-age-input').value);
+                appState.members.push({ name, age });
+            }
+
+            // Launch AI load view
+            setStepperStep(2);
+            showScreenSection('stepSection2');
+            runLoaderTicker();
+
+            // Run Synthesis
+            generateTripPlan();
+        }
+
+        // Cycling ticker quotes
+        function runLoaderTicker() {
+            const logs = [
+                "Scanning global travel networks...",
+                "Running door-to-door transport comparisons...",
+                "Synthesizing customized day schedules...",
+                "Cross-referencing food hubs with dietary concerns...",
+                "Assessing stroller and walker parameters...",
+                "Building gold cyber travel minds..."
+            ];
+            
+            let logIdx = 0;
+            let tipIdx = 0;
+            const logEl = document.getElementById('loaderLog');
+
+            const tickerInterval = setInterval(() => {
+                logIdx = (logIdx + 1) % logs.length;
+                logEl.style.opacity = '0';
+                setTimeout(() => {
+                    logEl.innerText = logs[logIdx];
+                    logEl.style.opacity = '1';
+                }, 200);
+            }, 3000);
+
+            // Gen-Z Fun tips rotator
+            const tipEl = document.getElementById('tipText');
+            const headerEl = document.getElementById('tipHeader');
+            const iconEl = document.getElementById('tipIcon');
+
+            const tipInterval = setInterval(() => {
+                tipIdx = (tipIdx + 1) % loaderTips.length;
+                const tip = loaderTips[tipIdx];
+                
+                tipEl.style.opacity = '0';
+                headerEl.style.opacity = '0';
+                iconEl.style.opacity = '0';
+                
+                setTimeout(() => {
+                    tipEl.innerText = tip.text;
+                    headerEl.innerText = tip.header;
+                    iconEl.innerText = tip.icon;
+                    
+                    tipEl.style.opacity = '1';
+                    headerEl.style.opacity = '1';
+                    iconEl.style.opacity = '1';
+                }, 200);
+            }, 5000);
+
+            appState.loaderIntervals = { tickerInterval, tipInterval };
+        }
+
+        function stopLoaderTicker() {
+            if (appState.loaderIntervals) {
+                clearInterval(appState.loaderIntervals.tickerInterval);
+                clearInterval(appState.loaderIntervals.tipInterval);
+            }
+        }
+
+        // ==================== PARSER ENGINE FOR SPECIAL CONCERNS ====================
+        // Custom parser to map free-text keywords to structured concern alerts
+        function parseSpecialConcerns(text) {
+            const parsed = [];
+            const low = text.toLowerCase();
+
+            // Green Tags: Veg / Halal
+            if (low.includes("veg") || low.includes("vegetarian") || low.includes("vegan") || low.includes("plant")) {
+                parsed.push({ type: "veg", color: "green", label: "🌿 Vegetarian Active", desc: "Flagging meatless options." });
+            }
+            if (low.includes("halal") || low.includes("muslim")) {
+                parsed.push({ type: "halal", color: "green", label: "🌿 Halal Priority", desc: "Flagging halal dining hubs." });
+            }
+
+            // Blue Tags: Mobility & Access
+            if (low.includes("walking") || low.includes("stick") || low.includes("cane") || low.includes("wheelchair") || low.includes("mobility") || low.includes("accessibility") || low.includes("elderly") || low.includes("stroller")) {
+                parsed.push({ type: "mobility", color: "blue", label: "♿ Mobility / Accessibility Support", desc: "Optimizing entries and routes." });
+            }
+
+            // Red Tags: Allergies
+            if (low.includes("allergy") || low.includes("allergic") || low.includes("peanut") || low.includes("nut")) {
+                parsed.push({ type: "nut_allergy", color: "red", label: "⚠️ Severe Nut Allergy", desc: "Severe risk flags applied." });
+            }
+            if (low.includes("lactose") || low.includes("dairy") || low.includes("milk")) {
+                parsed.push({ type: "lactose", color: "red", label: "⚠️ Lactose Intolerant", desc: "Flagging dairy exclusions." });
+            }
+
+            // Yellow Tags: General/Other Alerts
+            if (low.includes("height") || low.includes("heights") || low.includes("climb")) {
+                parsed.push({ type: "heights", color: "yellow", label: "🔔 Fear of Heights", desc: "High vantage points minimized." });
+            }
+            if (low.includes("rest") || low.includes("breaks") || low.includes("tired") || low.includes("slow")) {
+                parsed.push({ type: "breaks", color: "yellow", label: "🔔 Frequent Rest Stops", desc: "Extended chill blocks integrated." });
+            }
+            if (low.includes("smoke") || low.includes("smoking") || low.includes("non-smoking")) {
+                parsed.push({ type: "smoke", color: "yellow", label: "🔔 Non-Smoking Target", desc: "Targeting smoke-free lodging." });
+            }
+
+            return parsed;
+        }
+
+        // ==================== CORE SYNTHESIZER ROUTER ====================
+        async function generateTripPlan() {
+            const hasKey = appState.config.apiKey.length > 0;
+            if (hasKey) {
+                try {
+                    await callClaudeAPI();
+                } catch (error) {
+                    console.error("Claude call error: ", error);
+                    showToast("API blocked by CORS or Key failure. Launching local generator...", "🤖");
+                    setTimeout(() => { generateHighFidelityMock(); }, 1500);
+                }
+            } else {
+                // Launch local smart simulation
+                setTimeout(() => { generateHighFidelityMock(); }, 4000);
+            }
+        }
+
+        // Real Claude API Client Call
+        async function callClaudeAPI() {
+            const endpoint = "https://api.anthropic.com/v1/messages";
+            const reqUrl = appState.config.proxyUrl + endpoint;
+
+            const systemPrompt = `You are TripMind AI, an elite cyber-luxury travel planner. Generate a highly detailed group travel itinerary in raw JSON format.
+            You must output ONLY valid JSON, with zero conversational text before or after.
+            The JSON structure must match this schema:
+            {
+              "detectedConcerns": [{"type": "veg|mobility|allergy|general", "color": "green|blue|red|yellow", "label": "Badge text", "desc": "Brief text"}],
+              "transportVisual": [
+                 {"title": "Node title", "desc": "details", "cost": "Cost estimate"}
+              ],
+              "compareTransit": [
+                 {"type": "Flight | Train | Bus", "cost": "Cost range", "time": "Duration", "reco": true, "tip": "Booking advice"}
+              ],
+              "weather": {
+                "temp": "temperature",
+                "brief": "description",
+                "concernTip": "Alert tip matching user concerns",
+                "packing": [
+                   {"category": "Gear / Kids / Seniors", "items": ["item 1"]}
+                ]
+              },
+              "stays": [
+                {"name": "Hotel Name", "tier": "Budget | Mid-Range | Luxury", "price": "Price", "address": "Hotel Address", "desc": "Why it suits constraints and user concerns"}
+              ],
+              "itinerary": [
+                 {
+                   "day": 1,
+                   "theme": "Day Theme",
+                   "slots": {
+                      "morning": {"title": "Activity name", "desc": "details", "suitability": ["👶 toddler", "🌿 vegetarian-friendly"], "cost": "Cost", "tip": "Insider tip"},
+                      "afternoon": {"title": "Activity name", "desc": "details", "suitability": ["🧒 teen"], "cost": "Cost", "tip": "Insider tip"},
+                      "evening": {"title": "Activity name", "desc": "details", "suitability": ["👴 senior", "♿ accessible"], "cost": "Cost", "tip": "Insider tip"}
+                   }
+                 }
+              ],
+              "food": {
+                 "mustTry": [{"name": "Dish Name", "hygiene": "A+ / High", "desc": "Description"}],
+                 "toddlerTip": "toddler notes",
+                 "seniorTip": "soft food notes",
+                 "concernDiningAlert": "Dietary/allergy precautions matching concerns"
+              },
+              "budget": {
+                 "spent": 4850,
+                 "status": "within | near | over",
+                 "commentary": "Gen-Z styled budget health commentary",
+                 "breakdown": [
+                    {"category": "Home ➔ Origin Airport", "cost": "Amount"},
+                    {"category": "Flights/Train", "cost": "Amount"},
+                    {"category": "Hotel", "cost": "Amount"},
+                    {"category": "Local Transport", "cost": "Amount"},
+                    {"category": "Activities", "cost": "Amount"},
+                    {"category": "Food", "cost": "Amount"},
+                    {"category": "Buffer", "cost": "Amount"}
+                 ],
+                 "savingTips": "Money saving hacks tailored to squad"
+              }
+            }`;
+
+            const userPrompt = `Generate a group travel plan for:
+            - Origin: ${appState.origin}
+            - Destination: ${appState.destination}
+            - Dates: ${appState.startDate} to ${appState.endDate}
+            - Budget: ${appState.totalBudget} ${appState.currency}
+            - Squad cohort count: ${appState.members.length}
+            - Cohort details: ${JSON.stringify(appState.members)}
+            - Trip vibe preference: ${appState.vibe}
+            - Special Concerns: "${appState.specialConcerns}"
+            
+            Strictly match user special concerns to color-coded concern tags. Inject these tags onstays, weather tips, itinerary slots, and food guides! Ensure daily activities are 100% unique.`;
+
+            const response = await fetch(reqUrl, {
+                method: "POST",
+                headers: {
+                    "content-type": "application/json",
+                    "x-api-key": appState.config.apiKey,
+                    "anthropic-version": "2023-06-01",
+                    "anthropic-dangerous-direct-browser-access": "true"
+                },
+                body: JSON.stringify({
+                    model: "claude-3-5-sonnet-20241022",
+                    max_tokens: 4000,
+                    system: systemPrompt,
+                    messages: [{ role: "user", content: userPrompt }]
+                })
+            });
+
+            if (!response.ok) throw new Error(`API error ${response.status}`);
+            
+            const rawData = await response.json();
+            const text = rawData.content[0].text;
+            
+            appState.aiPlan = JSON.parse(text.trim());
+            renderMindboardOutput();
+        }
+
+        // ==================== HIGH-FIDELITY LOCAL SYNTHESIZER ====================
+        function generateHighFidelityMock() {
+            const origin = appState.origin;
+            const dest = appState.destination;
+            const vibe = appState.vibe;
+            const currency = appState.currency;
+            const symbol = currency === "USD" ? "$" : "₹";
+            const budgetVal = appState.totalBudget;
+
+            // Calculate duration in days
+            const daysCount = Math.max(1, Math.ceil((new Date(appState.endDate) - new Date(appState.startDate)) / (1000 * 60 * 60 * 24)));
+
+            // 1. Scan special concerns for custom badges
+            const parsedConcerns = parseSpecialConcerns(appState.specialConcerns);
+            
+            // Build dynamic suitability tag list based on concerns
+            const dynamicSuitabilityTags = ["👶 toddler", "🧒 teen", "👴 senior"];
+            
+            const hasVeg = parsedConcerns.some(c => c.type === "veg" || c.type === "halal");
+            if (hasVeg) dynamicSuitabilityTags.push("🌿 vegetarian-friendly");
+            
+            const hasMobility = parsedConcerns.some(c => c.type === "mobility");
+            if (hasMobility) dynamicSuitabilityTags.push("♿ accessible");
+
+            // Localized custom stays base
+            let stays = [
+                {
+                    name: `Central Grand Residency ${dest}`,
+                    tier: "Comfort Mid-Range",
+                    price: symbol + Math.round(budgetVal * 0.045),
+                    address: `12 Heritage Boulevard, ${dest}`,
+                    desc: hasMobility 
+                      ? "Features broad step-free elevators, wheelchair ramp access, and ADA-compliant rooms. Perfect proximity to transit networks." 
+                      : "Excellent central retreat with cozy family hubs. Incredibly near high-priority landmarks and cafes."
+                },
+                {
+                    name: `Skyline Oasis Grand`,
+                    tier: "Luxury Elite",
+                    price: symbol + Math.round(budgetVal * 0.095),
+                    address: `77 Cloud Premium Drive, ${dest}`,
+                    desc: parsedConcerns.some(c => c.type === "heights")
+                      ? "Grand luxury estate. NOTE: High-rise panoramic balcony screens are fully locked for height anxieties. Dedicated floor-level concierge guides."
+                      : "Luxury sky-resort featuring stunning visual sights, private culinary staff, soundproof toddler nurseries, and premium beds."
+                },
+                {
+                    name: `Backpacker Cyber Lodge`,
+                    tier: "Smart Budget",
+                    price: symbol + Math.round(budgetVal * 0.016),
+                    address: `404 Cyber Lane, ${dest}`,
+                    desc: "Sleek capsule suites and family dorm pods. Ground floors pre-allocated for safety. Note: stairs present in common recreation room."
+                }
+            ];
+
+            // Localized custom food database
+            let foodList = [
+                { name: "Warm Broth & Vegetables", hygiene: "A+ Top Hygiene", desc: "A heartwarming dish cooked in dynamic copper pots. Light on digestion, perfect soft food for elders." },
+                { name: "Sautéed Savory Rice Pots", hygiene: "Excellent", desc: "Stir-fried rice grains cooked with zero peanut or nut traces, customized to squad preferences." },
+                { name: "Sweet Glazed Local Buns", hygiene: "High Rating", desc: "Soft bread stuffed with sweet cream or bean jam. A massive hit with toddlers and teenagers." }
+            ];
+
+            // Injected dietary details if vegetarian concern active
+            if (hasVeg) {
+                foodList.unshift(
+                    { name: "Green Harvest Herb Sauté", hygiene: "A+ Clean", desc: "100% vegetarian-friendly organic leafy greens cooked with seed oil. Zero animal extract or lard." },
+                    { name: "Braised Silken Tofu Skewers", hygiene: "Premium Hygiene", desc: "Soft bean curd simmered in sweet soy syrup and ginger. Highly nutritious, completely vegan-friendly." }
+                );
+            }
+
+            // High fidelity localized itinerary template
+            const rawItinerary = [
+                {
+                    theme: "Squad Foundations & Iconic Vibe Check",
+                    morning: { title: "Old Town Cultural Sanctuary", desc: "Explore the ancient cobblestone squares. Step-free side entrances are fully operational.", suitability: ["👴 senior", "♿ accessible"], cost: "Free", tip: "Arrive before 9 AM to avoid long lines." },
+                    afternoon: { title: "Central Leisure Botanic Walk", desc: "Stroll along flat tarmac avenues bordered by giant glass dome greenhouses. Excellent rest benches.", suitability: ["👶 toddler", "👴 senior", "♿ accessible"], cost: symbol + Math.round(budgetVal * 0.005) + " / pax", tip: "Grab a shade map at the main kiosk." },
+                    evening: { title: "Grand Family Culinary Welcome", desc: "Feast on soft local food dishes. Tables prioritized over floor-cushion zones.", suitability: ["🌿 vegetarian-friendly", "👴 senior"], cost: symbol + Math.round(budgetVal * 0.015) + " / pax", tip: "Ask for custom low-spice seasonings." }
+                },
+                {
+                    theme: "Interactive Tech & Cyber sights",
+                    morning: { title: "Dynamic Interactive Projection Palace", desc: "Visual light displays dancing on glass walls. Highly engaging for kids.", suitability: ["👶 toddler", "🧒 teen"], cost: symbol + Math.round(budgetVal * 0.01) + " / pax", tip: "Mirrored rooms have handrails for assistance." },
+                    afternoon: { title: "Seaside Boardwalk & Harbor Views", desc: "A beautifully flat seaside decking path featuring clean breeze and ocean breezes.", suitability: ["👶 toddler", "🧒 teen", "👴 senior"], cost: "Free", tip: "Excellent spot for sunset squad photos." },
+                    evening: { title: "Traditional Puppet Show & Local Market", desc: "A soft, acoustic drama performance detailing local mythologies.", suitability: ["👴 senior", "🌿 vegetarian-friendly"], cost: symbol + Math.round(budgetVal * 0.008) + " / pax", tip: "Wheelchair spaces located in the front center row." }
+                },
+                {
+                    theme: "Scenic Parks & Historic Castles",
+                    morning: { title: "Imperial Palace Gardens Walk", desc: "Explore ancient courtyard stone paths. Broad tarmac drives are highly accessible.", suitability: ["👴 senior", "♿ accessible"], cost: "Free", tip: "Rent a free push-wheelchair at the moat gate." },
+                    afternoon: { title: "Interactive Interactive History Museum", desc: "Fully air-conditioned exhibition halls showing life-sized replicas. Elevators throughout.", suitability: ["🧒 teen", "👴 senior"], cost: symbol + Math.round(budgetVal * 0.006) + " / pax", tip: "Priority elevator passes are free at checkout." },
+                    evening: { title: "Acoustic Dinner & Local Flutes", desc: "A warm candlelit bistro dinner featuring calm musical background. Floor level table seating.", suitability: ["🌿 vegetarian-friendly", "👴 senior"], cost: symbol + Math.round(budgetVal * 0.018) + " / pax", tip: "Request non-smoking corner seating." }
+                }
+            ];
+
+            // Build out day panel details, checking for daily uniqueness!
+            const itinerary = [];
+            for (let d = 1; d <= daysCount; d++) {
+                const dayIndex = (d - 1) % rawItinerary.length;
+                const template = rawItinerary[dayIndex];
+                
+                // Adjust activity details to keep them unique if days loop
+                const suffix = d > rawItinerary.length ? ` (Part ${Math.ceil(d / rawItinerary.length)})` : "";
+                
+                itinerary.push({
+                    day: d,
+                    theme: `Day ${d}: ${template.theme}${suffix}`,
+                    morning: {
+                        ...template.morning,
+                        title: template.morning.title + suffix,
+                        suitability: [...template.morning.suitability].filter(tag => dynamicSuitabilityTags.includes(tag) || tag === "👴 senior" || tag === "♿ accessible")
+                    },
+                    afternoon: {
+                        ...template.afternoon,
+                        title: template.afternoon.title + suffix,
+                        suitability: [...template.afternoon.suitability].filter(tag => dynamicSuitabilityTags.includes(tag) || tag === "🧒 teen")
+                    },
+                    evening: {
+                        ...template.evening,
+                        title: template.evening.title + suffix,
+                        suitability: [...template.evening.suitability].filter(tag => dynamicSuitabilityTags.includes(tag) || tag === "🌿 vegetarian-friendly" || tag === "👴 senior")
+                    }
+                });
+            }
+
+            // Door-to-door transport visual nodes setup
+            const transportVisual = [
+                { title: "Home ➔ Origin Airport", desc: `Pre-booked direct cab from your home in ${origin} to airport terminal.`, cost: symbol + Math.round(budgetVal * 0.01) },
+                { title: `Transit to ${dest}`, desc: "Direct commercial flight with priority check-in assistance requested.", cost: symbol + Math.round(budgetVal * 0.22) },
+                { title: "Arrival ➔ Hotel", desc: "Low-floor prepaid airport shuttle taxi to minimize luggage and steps.", cost: symbol + Math.round(budgetVal * 0.015) },
+                { title: "Return Journey", desc: "Hotel pickup cab returning to airport, direct homeward flight transit.", cost: symbol + Math.round(budgetVal * 0.23) }
+            ];
+
+            const compareTransit = [
+                { type: "Flight Commercial", cost: symbol + Math.round(budgetVal * 0.2) + " - " + symbol + Math.round(budgetVal * 0.25), time: "6 - 8 Hours", reco: true, tip: "Recommended option for elderly and toddler comfort. Book wheelchair help in advance!" },
+                { type: "Express Train", cost: symbol + Math.round(budgetVal * 0.12) + " - " + symbol + Math.round(budgetVal * 0.16), time: "18 - 24 Hours", reco: false, tip: "Affordable but long-duration. Better for teenagers, potentially tiring for toddlers." },
+                { type: "Luxury Bus Route", cost: symbol + Math.round(budgetVal * 0.05) + " - " + symbol + Math.round(budgetVal * 0.08), time: "30+ Hours", reco: false, tip: "Highly economical but stressful physical demands. Not advised for this cohort demographic." }
+            ];
+
+            // Cost allocations
+            const spentTotal = Math.round(budgetVal * 0.94);
+            const status = spentTotal <= budgetVal ? (spentTotal >= budgetVal * 0.95 ? "near" : "within") : "over";
+            
+            // Gen-Z Budget health meter commentary
+            let commentary = "Financially responsible squad! Under budget and thriving. 💅";
+            if (status === "near") commentary = "Close to the boundary line, but still completely safe. We love a budget-conscious squad! 💸";
+            if (status === "over") commentary = "Budget is sweating. Time to cut down on extra luxury souvenirs! 🥑";
+
+            const costBreakdown = [
+                { category: "Home ➔ Origin Airport", cost: symbol + Math.round(budgetVal * 0.01) },
+                { category: "Flights/Train Transit", cost: symbol + Math.round(budgetVal * 0.45) },
+                { category: "Stays & Hotels", cost: symbol + Math.round(budgetVal * 0.22) },
+                { category: "Local Transport", cost: symbol + Math.round(budgetVal * 0.08) },
+                { category: "Activities", cost: symbol + Math.round(budgetVal * 0.06) },
+                { category: "Food & Meals", cost: symbol + Math.round(budgetVal * 0.07) },
+                { category: "Safety Buffer", cost: symbol + Math.round(budgetVal * 0.05) }
+            ];
+
+            let concernWeatherTip = "";
+            if (hasMobility) {
+                concernWeatherTip = "♿ Mobility Note: Wet/rainy days may make sidewalk ramps slippery. Prioritize air-conditioned indoor botanical domes during damp mornings.";
+            }
+
+            // Build dynamic dietary warning
+            let concernDiningAlert = "";
+            if (parsedConcerns.some(c => c.type === "nut_allergy")) {
+                concernDiningAlert = "⚠️ Nut Allergy Alert: Highlight to chefs: 'Severe Nut Allergy'. Avoid street food satay, sesame pastes, or unlabeled bakery buns.";
+            } else if (parsedConcerns.some(c => c.type === "lactose")) {
+                concernDiningAlert = "⚠️ Lactose Warning: High dairy presence in local sweets. Select green teas, coconut creams, or warm fruit pastries.";
+            } else if (hasVeg) {
+                concernDiningAlert = "🌿 Veg Option Activated: All marked dishes use organic tofu, vegetables, and mushroom stocks instead of fish sauce.";
+            }
+
+            appState.aiPlan = {
+                detectedConcerns: parsedConcerns,
+                transportVisual: transportVisual,
+                compareTransit: compareTransit,
+                weather: {
+                    temp: "23°C",
+                    brief: "Clear sunny intervals with slight autumn evening breeze. Highly pleasant.",
+                    concernTip: concernWeatherTip,
+                    packing: [
+                        { category: "General Cohort Gear", items: ["Universal charger adapters", "Comfortable walking shoes", "Light cardigans"] },
+                        { category: "👶 Stroller-Age Gear", items: ["Ultra-light folding stroller", "Baby wet wipes", "Favorite soft toy"] },
+                        { category: "👵 Elder Support", items: ["Daily pill scheduler", "Knee/joint warm compression sleeves", "Small travel shoehorn"] }
+                    ]
+                },
+                stays: stays,
+                itinerary: itinerary,
+                food: {
+                    mustTry: foodList,
+                    toddlerTip: "Order kid noodles, plain sweet tofu, and soft bread rolls. Most high-end restaurants offer dynamic children sets.",
+                    seniorTip: "Enjoy warm silken tofu, soft Udon noodles, and clear vegetable broths. High floor chairs can be requested everywhere.",
+                    concernDiningAlert: concernDiningAlert
+                },
+                budget: {
+                    spent: spentTotal,
+                    status: status,
+                    commentary: commentary,
+                    breakdown: costBreakdown,
+                    savingTips: "Buy local metro travel passes; book hotels with early-bird family breakfast vouchers included."
+                }
+            };
+
+            stopLoaderTicker();
+            renderMindboardOutput();
+        }
+
+        // ==================== RENDERING & PRESENTATION LAYER ====================
+        function renderMindboardOutput() {
+            setStepperStep(3);
+            showScreenSection('stepSection3');
+
+            const plan = appState.aiPlan;
+            const currency = appState.currency;
+            const symbol = currency === "USD" ? "$" : "₹";
+            
+            // Header
+            document.getElementById('mbDestination').innerText = appState.destination;
+            document.getElementById('mbSubdetails').innerText = `${plan.itinerary.length} Days • ${appState.members.length} Squad Travelers • Starting: ${appState.origin}`;
+
+            // Detected concern alerts top bar
+            const concernsContainer = document.getElementById('detectedConcernsContainer');
+            concernsContainer.innerHTML = '';
+            if (plan.detectedConcerns && plan.detectedConcerns.length > 0) {
+                concernsContainer.classList.remove('hidden-element');
+                
+                // Add header title inside
+                const headerTitle = document.createElement('span');
+                headerTitle.style.cssText = "font-size: 13px; font-weight: 800; color: #ffffff; align-self: center; margin-right: 6px;";
+                headerTitle.innerText = "🚨 CONCIERGE FILTERS ACTIVE:";
+                concernsContainer.appendChild(headerTitle);
+
+                plan.detectedConcerns.forEach(c => {
+                    const badge = document.createElement('span');
+                    badge.className = `concern-badge badge-color-${c.color}`;
+                    badge.innerText = c.label;
+                    badge.title = c.desc;
+                    concernsContainer.appendChild(badge);
+                });
+            } else {
+                concernsContainer.classList.add('hidden-element');
+            }
+
+            // 1. Render Door-to-Door Transport Visual Map
+            const visualMap = document.getElementById('transportVisualMap');
+            visualMap.innerHTML = '';
+            plan.transportVisual.forEach((node, index) => {
+                const nodeDiv = document.createElement('div');
+                nodeDiv.className = 'transport-node';
+                nodeDiv.innerHTML = `
+                    <div class="node-pin">${index + 1}</div>
+                    <div class="node-title">${node.title}</div>
+                    <div class="node-detail">${node.desc}</div>
+                    <div class="node-cost">${node.cost}</div>
+                `;
+                visualMap.appendChild(nodeDiv);
+            });
+
+            // Compare Transport Grid
+            const compareContainer = document.getElementById('compareGridContainer');
+            compareContainer.innerHTML = '';
+            plan.compareTransit.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `compare-card ${item.reco ? 'recommended' : ''}`;
+                card.innerHTML = `
+                    ${item.reco ? '<span class="recommend-tag">Vibe Check Reco</span>' : ''}
+                    <div style="font-weight:800; font-size:15px; color:var(--gold-light); margin-bottom:4px;">${item.type}</div>
+                    <div style="font-size:13px; color:#ffffff; font-weight:600; margin-bottom:2px;">Cost: ${item.cost}</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">Duration: ${item.time}</div>
+                    <div style="font-size:12px; color:var(--text-muted); font-style:italic;">${item.tip}</div>
+                `;
+                compareContainer.appendChild(card);
+            });
+
+            // 2. Weather Briefing
+            document.getElementById('weatherTemp').innerText = plan.weather.temp;
+            document.getElementById('weatherDesc').innerText = plan.weather.brief;
+
+            const weatherConcernTip = document.getElementById('weatherConcernTip');
+            if (plan.weather.concernTip && plan.weather.concernTip.trim().length > 0) {
+                weatherConcernTip.classList.remove('hidden-element');
+                weatherConcernTip.innerText = plan.weather.concernTip;
+            } else {
+                weatherConcernTip.classList.add('hidden-element');
+            }
+
+            // Packing Categories
+            const packingContainer = document.getElementById('packingContainer');
+            packingContainer.innerHTML = '';
+            plan.weather.packing.forEach(cat => {
+                const block = document.createElement('div');
+                block.className = 'pack-cat';
+                
+                let icon = '🎒';
+                if (cat.category.includes('👶') || cat.category.toLowerCase().includes('kids') || cat.category.toLowerCase().includes('toddler')) icon = '👶';
+                if (cat.category.includes('👵') || cat.category.toLowerCase().includes('elder') || cat.category.toLowerCase().includes('senior')) icon = '👵';
+                if (cat.category.includes('♿') || cat.category.toLowerCase().includes('mobility') || cat.category.toLowerCase().includes('access')) icon = '♿';
+
+                block.innerHTML = `
+                    <div class="pack-cat-title">${icon} ${cat.category}</div>
+                    <div class="pack-tags">
+                        ${cat.items.map(i => `<span class="pack-pill">${i}</span>`).join('')}
+                    </div>
+                `;
+                packingContainer.appendChild(block);
+            });
+
+            // 3. Stay Recommendations
+            const staysContainer = document.getElementById('staysContainer');
+            staysContainer.innerHTML = '';
+            plan.stays.forEach((stay, index) => {
+                const card = document.createElement('div');
+                card.className = 'hotel-card';
+                card.innerHTML = `
+                    <div class="hotel-tier">${stay.tier}</div>
+                    <h4 class="hotel-name">${stay.name}</h4>
+                    <div class="hotel-address">📍 ${stay.address}</div>
+                    <div class="hotel-price">${stay.price} <span style="font-size:11px; font-weight:400; color:var(--text-muted);">/ night</span></div>
+                    <p class="hotel-suitability">${stay.desc}</p>
+                `;
+                staysContainer.appendChild(card);
+            });
+
+            // 4. DAY-BY-DAY TAB-BASED ITINERARY
+            const tabHeader = document.getElementById('itineraryTabsHeader');
+            const panelContainer = document.getElementById('dayPanelsContainer');
+            tabHeader.innerHTML = '';
+            panelContainer.innerHTML = '';
+
+            plan.itinerary.forEach((day, index) => {
+                // Tab button
+                const btn = document.createElement('button');
+                btn.className = `itinerary-tab-btn ${index === 0 ? 'active-tab' : ''}`;
+                btn.innerText = `Day ${day.day}`;
+                btn.onclick = () => switchItineraryTab(day.day);
+                tabHeader.appendChild(btn);
+
+                // Day Panel Content
+                const panel = document.createElement('div');
+                panel.className = `day-panel ${index === 0 ? 'active-panel' : ''}`;
+                panel.id = `dayPanel_${day.day}`;
+                panel.innerHTML = `
+                    <div class="panel-theme-title">${day.theme}</div>
+                    <div class="slots-column">
+                        
+                        <!-- MORNING -->
+                        <div class="slot-block">
+                            <div class="slot-meta">🌅 Morning</div>
+                            <div class="slot-card">
+                                <div class="slot-header">
+                                    <span class="slot-name">${day.morning.title}</span>
+                                    <span class="slot-price">${day.morning.cost}</span>
+                                </div>
+                                <p class="slot-desc">${day.morning.desc}</p>
+                                <p class="slot-tips">💡 Tip: ${day.morning.tip}</p>
+                                <div class="badges-list">
+                                    ${day.morning.suitability.map(tag => `<span class="concern-badge ${getBadgeStyle(tag)}">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AFTERNOON -->
+                        <div class="slot-block">
+                            <div class="slot-meta">☀️ Afternoon</div>
+                            <div class="slot-card">
+                                <div class="slot-header">
+                                    <span class="slot-name">${day.afternoon.title}</span>
+                                    <span class="slot-price">${day.afternoon.cost}</span>
+                                </div>
+                                <p class="slot-desc">${day.afternoon.desc}</p>
+                                <p class="slot-tips">💡 Tip: ${day.afternoon.tip}</p>
+                                <div class="badges-list">
+                                    ${day.afternoon.suitability.map(tag => `<span class="concern-badge ${getBadgeStyle(tag)}">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- EVENING -->
+                        <div class="slot-block">
+                            <div class="slot-meta">🌙 Evening</div>
+                            <div class="slot-card">
+                                <div class="slot-header">
+                                    <span class="slot-name">${day.evening.title}</span>
+                                    <span class="slot-price">${day.evening.cost}</span>
+                                </div>
+                                <p class="slot-desc">${day.evening.desc}</p>
+                                <p class="slot-tips">💡 Tip: ${day.evening.tip}</p>
+                                <div class="badges-list">
+                                    ${day.evening.suitability.map(tag => `<span class="concern-badge ${getBadgeStyle(tag)}">${tag}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+                panelContainer.appendChild(panel);
+            });
+
+            // 5. Gastronomy Guide
+            const foodListContainer = document.getElementById('foodListContainer');
+            foodListContainer.innerHTML = '';
+            plan.food.mustTry.forEach(food => {
+                const item = document.createElement('div');
+                item.className = 'food-item-card';
+                item.innerHTML = `
+                    <div class="food-title-row">
+                        <span class="food-dish-name">${food.name}</span>
+                        <span class="food-hygiene">⭐ ${food.hygiene}</span>
+                    </div>
+                    <p class="food-desc" style="font-size:13px; color:var(--text-secondary);">${food.desc}</p>
+                `;
+                foodListContainer.appendChild(item);
+            });
+
+            document.getElementById('foodTipToddler').innerText = plan.food.toddlerTip;
+            document.getElementById('foodTipSenior').innerText = plan.food.seniorTip;
+
+            // Injected dietary warnings in Gastronomy
+            const foodTipSpecialConcern = document.getElementById('foodTipSpecialConcern');
+            if (plan.food.concernDiningAlert && plan.food.concernDiningAlert.trim().length > 0) {
+                foodTipSpecialConcern.classList.remove('hidden-element');
+                document.getElementById('foodTipSpecialConcernText').innerText = plan.food.concernDiningAlert;
+            } else {
+                foodTipSpecialConcern.classList.add('hidden-element');
+            }
+
+            // 6. Dynamic Budget Health Meter & Cost breakdowns
+            const spent = plan.budget.spent;
+            const budgetMax = appState.totalBudget;
+
+            document.getElementById('budgetHealthPrice').innerText = `${symbol}${spent.toLocaleString()}`;
+            document.getElementById('budgetMaxLimit').innerText = `Max: ${symbol}${budgetMax.toLocaleString()}`;
+
+            // Status Badge coloring
+            const statusMeter = document.getElementById('budgetStatusMeter');
+            statusMeter.className = 'health-status-badge';
+            if (plan.budget.status === 'within') {
+                statusMeter.innerText = '🟢 Within Budget';
+                statusMeter.classList.add('status-within');
+            } else if (plan.budget.status === 'near') {
+                statusMeter.innerText = '🟡 Near Limit';
+                statusMeter.classList.add('status-near');
+            } else {
+                statusMeter.innerText = '🔴 Over Budget';
+                statusMeter.classList.add('status-over');
+            }
+
+            // Fill Health Progress Bar
+            const percentFilled = Math.min(100, Math.round((spent / budgetMax) * 100));
+            const fillBar = document.getElementById('budgetHealthBar');
+            fillBar.style.width = `${percentFilled}%`;
+            // Color based on status
+            if (plan.budget.status === 'over') {
+                fillBar.style.background = 'linear-gradient(90deg, #d4af37 0%, #ef4444 100%)';
+            } else {
+                fillBar.style.background = 'var(--gold-shimmer)';
+            }
+
+            document.getElementById('budgetCommentary').innerText = plan.budget.commentary;
+
+            // Cost breakdowns Table
+            const tableBody = document.getElementById('budgetTableBody');
+            tableBody.innerHTML = '';
+            plan.budget.breakdown.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${item.category}</strong></td>
+                    <td style="text-align: right; font-weight:700; color:var(--gold-light);">${item.cost}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+
+            // Saving tips
+            document.getElementById('savingTipsText').innerText = plan.budget.savingTips;
+
+            // Reset Wholesome Journey optional add-on block
+            document.getElementById('wholesomeCTA').classList.remove('hidden-element');
+            document.getElementById('wholesomeLoader').classList.add('hidden-element');
+            document.getElementById('wholesomeOutput').classList.add('hidden-element');
+            document.getElementById('wholesomeOutput').innerHTML = '';
+            document.getElementById('cardWholesome').classList.add('collapsed');
+        }
+
+        // Switch day itinerary tabs
+        function switchItineraryTab(dayNum) {
+            // Un-active all tabs
+            document.querySelectorAll('.itinerary-tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                if (btn.innerText.includes(dayNum)) {
+                    btn.classList.add('active-tab');
+                }
+            });
+
+            // Reveal active panel
+            document.querySelectorAll('.day-panel').forEach(panel => {
+                panel.classList.remove('active-panel');
+            });
+            document.getElementById(`dayPanel_${dayNum}`).classList.add('active-panel');
+        }
+
+        // Dynamic badge style mapper
+        function getBadgeStyle(tag) {
+            const low = tag.toLowerCase();
+            if (low.includes('veg') || low.includes('diet') || low.includes('halal')) return 'badge-color-green';
+            if (low.includes('access') || low.includes('mobility') || low.includes('wheelchair')) return 'badge-color-blue';
+            if (low.includes('allergy') || low.includes('nut') || low.includes('lactose')) return 'badge-color-red';
+            return 'badge-color-yellow';
+        }
+
+        // Export dossier to PDF / Print view
+        function exportPDF() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
